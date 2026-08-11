@@ -1,0 +1,386 @@
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <div class="header-icon">
+      🎓
+    </div>
+
+    <div>
+      <h1>Student Management</h1>
+      <p>Manage your student records easily</p>
+    </div>
+
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+
+    <!-- FORM SECTION -->
+    <section class="form-card">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>
+            @if (formMode === 'add') {
+              Add New Student
+            } @else {
+              Edit Student
+            }
+          </h2>
+
+          <p>
+            @if (formMode === 'add') {
+              Enter the student details below
+            } @else {
+              Update the student information
+            }
+          </p>
+        </div>
+
+        <span class="form-icon">
+          @if (formMode === 'add') {
+            ＋
+          } @else {
+            ✎
+          }
+        </span>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <!-- NAME -->
+        <div class="input-group">
+
+          <label for="name">
+            Student Name
+          </label>
+
+          <input
+            id="name"
+            type="text"
+            placeholder="e.g. Giri"
+            [(ngModel)]="formData.name"
+          >
+
+        </div>
+
+
+        <!-- DEPARTMENT -->
+        <div class="input-group">
+
+          <label for="department">
+            Department
+          </label>
+
+          <input
+            id="department"
+            type="text"
+            placeholder="e.g. CSE"
+            [(ngModel)]="formData.department"
+          >
+
+        </div>
+
+
+        <!-- YEAR -->
+        <div class="input-group">
+
+          <label for="year">
+            Academic Year
+          </label>
+
+          <select
+            id="year"
+            [(ngModel)]="formData.year"
+          >
+
+            <option [ngValue]="1">
+              1st Year
+            </option>
+
+            <option [ngValue]="2">
+              2nd Year
+            </option>
+
+            <option [ngValue]="3">
+              3rd Year
+            </option>
+
+            <option [ngValue]="4">
+              4th Year
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- COLLEGE -->
+        <div class="input-group">
+
+          <label for="college">
+            College
+          </label>
+
+          <input
+            id="college"
+            type="text"
+            placeholder="e.g. Knowledge Institute of Technology"
+            [(ngModel)]="formData.college"
+          >
+
+        </div>
+
+      </div>
+
+
+      <!-- FORM BUTTONS -->
+      <div class="form-buttons">
+
+        @if (formMode === 'add') {
+
+          <button
+            class="primary-button"
+            (click)="addStudent()"
+          >
+            <span>＋</span>
+            Add Student
+          </button>
+
+        } @else {
+
+          <button
+            class="primary-button update"
+            (click)="updateStudent()"
+          >
+            <span>✓</span>
+            Update Student
+          </button>
+
+          <button
+            class="secondary-button"
+            (click)="resetForm()"
+          >
+            Cancel
+          </button>
+
+        }
+
+      </div>
+
+    </section>
+
+
+
+    <!-- STUDENT LIST HEADER -->
+
+    <section class="list-header">
+
+      <div>
+
+        <h2>Students</h2>
+
+        <p>
+          Manage all registered students
+        </p>
+
+      </div>
+
+      <div class="student-count">
+
+        <strong>
+          {{ students.length }}
+        </strong>
+
+        <span>
+          Students
+        </span>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- STUDENT CARDS -->
+
+    <section class="students-container">
+
+      @for (
+        student of students;
+        track student.id
+      ) {
+
+        <article class="student-card">
+
+
+          <!-- CARD TOP -->
+          <div class="card-top">
+
+            <div class="avatar">
+
+              {{ student.name.charAt(0).toUpperCase() }}
+
+            </div>
+
+            <div class="student-basic">
+
+              <h3>
+                {{ student.name }}
+              </h3>
+
+              <span class="department-badge">
+                {{ student.department }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- STUDENT DETAILS -->
+          <div class="student-info">
+
+            <div class="info-item">
+
+              <span class="info-label">
+                Academic Year
+              </span>
+
+              <strong>
+                Year {{ student.year }}
+              </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+              <span class="info-label">
+                College
+              </span>
+
+              <strong>
+                {{ student.college }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- ACTIONS -->
+          <div class="actions">
+
+            <button
+              class="edit-button"
+              (click)="startEdit(student)"
+            >
+              ✎ Edit
+            </button>
+
+            <button
+              class="delete-button"
+              (click)="deleteStudent(student.id)"
+            >
+              🗑 Delete
+            </button>
+
+          </div>
+
+
+          <!-- PROFILE TOGGLE -->
+          <button
+            class="profile-button"
+            (click)="toggleProfile(student.id)"
+          >
+
+            @if (
+              selectedStudentId === student.id
+            ) {
+
+              Hide Details
+
+            } @else {
+
+              View Details
+
+            }
+
+          </button>
+
+
+          @if (
+            selectedStudentId === student.id
+          ) {
+
+            <div class="details">
+
+              <div>
+                <span>ID</span>
+                <strong>{{ student.id }}</strong>
+              </div>
+
+              <div>
+                <span>Name</span>
+                <strong>{{ student.name }}</strong>
+              </div>
+
+              <div>
+                <span>Department</span>
+                <strong>{{ student.department }}</strong>
+              </div>
+
+              <div>
+                <span>Year</span>
+                <strong>{{ student.year }}</strong>
+              </div>
+
+              <div>
+                <span>College</span>
+                <strong>{{ student.college }}</strong>
+              </div>
+
+            </div>
+
+          }
+
+        </article>
+
+      }
+
+
+      <!-- EMPTY STATE -->
+
+      @if (students.length === 0) {
+
+        <div class="empty-state">
+
+          <div class="empty-icon">
+            🎓
+          </div>
+
+          <h3>
+            No Students Yet
+          </h3>
+
+          <p>
+            Add your first student using the form above.
+          </p>
+
+        </div>
+
+      }
+
+    </section>
+
+  </main>
+
+</div>
